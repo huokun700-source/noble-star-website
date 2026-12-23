@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Noble Star | Learn Chinese, Open Your Future{% endblock %}
+{% block content %}
+<section class="hero home-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">WELCOME TO NOBLE STAR</p>
+    <h1>NOBLE STAR</h1>
+    <h2>CHINESE LANGUAGE ACADEMY</h2>
+    <p class="hero-tagline">Learn Chinese, Open Your Future.</p>
+    <p class="hero-description">Professional Chinese Education for a Better Tomorrow.<br>Join Noble Star and step closer to your dreams!</p>
+    <div class="hero-actions"><a class="btn" href="{{ url_for('courses') }}">➜ Explore Courses</a><a class="btn btn-outline" href="#about">▶ Discover More</a></div>
+  </div>
+  <div class="hero-visual"><div class="hero-seal">中文<br><small>HSK</small></div><div class="hero-caption">Your journey<br>starts here</div></div>
+</section>
+<section class="section courses-preview">
+  <div class="section-heading"><span>✦</span><h2>Our Courses</h2><span>✦</span><p>Choose the right level for your Chinese journey</p></div>
+  <div class="course-grid six">
+    {% for course in courses %}
+    <article class="level-card"><div class="level-bubble">{{ course.level }}</div><h3>{{ ['Beginner Level','Elementary Level','Intermediate Level','Upper Intermediate','Advanced Level','Proficiency Level'][loop.index0] }}</h3><p>{{ course.description }}</p><a href="{{ url_for('courses') }}#fees">Learn More →</a></article>
+    {% endfor %}
+  </div>
+</section>
+<section class="about-section" id="about">
+  <div class="about-art"><span>✦</span><b>中文</b><small>Learn · Practice · Succeed</small></div>
+  <div class="about-copy"><p class="eyebrow">ABOUT OUR ACADEMY</p><h2>About Noble Star</h2><p>Noble Star Chinese Language Academy is dedicated to providing high-quality Chinese language education to Myanmar students. With experienced teachers and a modern learning system, we help you achieve your HSK goals and unlock more opportunities.</p><a class="btn" href="{{ url_for('teachers') }}">Meet Our Teachers →</a></div>
+  <div class="feature-list"><div>📚<b>Expert Teachers</b><small>Learn with guidance</small></div><div>🏆<b>Proven Results</b><small>Reach your goals</small></div><div>🌐<b>Multilingual Support</b><small>Learn with confidence</small></div><div>🎧<b>Dedicated Support</b><small>We are here to help</small></div></div>
+</section>
+<section class="bottom-cta"><div><h2>Ready to Start Your Chinese Journey?</h2><p>Find your level and join Noble Star today.</p></div><a class="btn btn-gold" href="{{ url_for('enroll') }}">Enroll Now →</a></section>
+{% endblock %}

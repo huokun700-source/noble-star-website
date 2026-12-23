@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Our Teachers | Noble Star{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">MEET YOUR GUIDES</p><h1>Our Professional Teachers</h1><p>Learn from experienced and friendly Chinese language educators.</p></section>
+<section class="section">
+  <div class="teacher-grid">
+    {% for teacher in teachers %}
+    <article class="teacher-card"><img src="{{ teacher.photo }}" alt="{{ teacher.name }}" onerror="this.src='https://placehold.co/600x700/f7eee4/8e1118?text=Noble+Star+Teacher'"><div class="teacher-info"><h2>{{ teacher.name }}</h2><b>{{ teacher.role }}</b><span>{{ teacher.level }}</span><p>{{ teacher.bio }}</p></div></article>
+    {% endfor %}
+  </div>
+  <p class="note">Teacher names and portraits are sample profiles. Replace them with the academy's approved staff information.</p>
+</section>
+{% endblock %}

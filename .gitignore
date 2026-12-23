@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+noble_star.db
+.env

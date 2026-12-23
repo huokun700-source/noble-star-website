@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Courses & Fees | Noble Star{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">LEARN WITH NOBLE STAR</p><h1>Our Courses & Tuition</h1><p>Choose the right level, start your Chinese journey today!</p></section>
+<section class="section" id="fees">
+  <div class="section-heading"><span>✦</span><h2>HSK Course Fees</h2><span>✦</span><p>Structured learning for every stage</p></div>
+  <div class="course-grid six">
+    {% for course in courses %}
+    <article class="price-card"><div class="price-head">{{ course.level }}</div><div class="price">{{ course.fee }}</div><div class="duration">/ {{ course.duration }}</div><p>{{ course.description }}</p><a class="btn small" href="{{ url_for('enroll') }}">Enroll Now →</a></article>
+    {% endfor %}
+  </div>
+  <p class="note">* Fees shown are sample estimates and can be updated by the academy administrator.</p>
+</section>
+<section class="section schedule-section" id="schedule">
+  <div class="section-heading"><span>✦</span><h2>Course Schedule</h2><span>✦</span><p>Flexible schedule for your learning needs</p></div>
+  <div class="table-wrap"><table><thead><tr><th>HSK Level</th><th>Monday – Friday</th><th>Saturday – Sunday</th></tr></thead><tbody>
+  {% for item in schedules %}<tr><th>{{ item.level }}</th><td>{{ item.weekdays }}</td><td>{{ item.weekend }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="bottom-cta"><div><h2>Your next chapter starts with Chinese.</h2><p>Choose a course and reserve your place.</p></div><a class="btn btn-gold" href="{{ url_for('enroll') }}">Join Now →</a></section>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Noble Star Chinese Language Academy{% endblock %}</title>
+  <meta name="description" content="Learn Chinese with Noble Star Chinese Language Academy. HSK courses, experienced teachers and flexible schedules.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-inner">
+      <span>☎ 09 123 456 789</span><span>✉ info@noblestar.edu.mm</span><span>⌖ Yangon, Myanmar</span>
+      <div class="languages">
+        <button onclick="setLanguage('my')">🇲🇲 မြန်မာ</button>
+        <button onclick="setLanguage('zh')">🇨🇳 中文</button>
+        <button onclick="setLanguage('en')">🇬🇧 English</button>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-star">✦</span><span><b>NOBLE STAR</b><small>CHINESE LANGUAGE ACADEMY</small></span>
+    </a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav">
+      <a class="{{ 'active' if page=='home' else '' }}" href="{{ url_for('home') }}" data-i18n="home">⌂ Home</a>
+      <a href="{{ url_for('home') }}#about" data-i18n="about">About Us</a>
+      <a class="{{ 'active' if page=='courses' else '' }}" href="{{ url_for('courses') }}" data-i18n="courses">Courses</a>
+      <a class="{{ 'active' if page=='teachers' else '' }}" href="{{ url_for('teachers') }}" data-i18n="teachers">Teachers</a>
+      <a href="{{ url_for('courses') }}#schedule" data-i18n="schedule">Schedule</a>
+      <a href="{{ url_for('courses') }}#fees" data-i18n="fees">Fees</a>
+      <a href="{{ url_for('home') }}#contact" data-i18n="contact">Contact</a>
+      <a class="join-btn" href="{{ url_for('enroll') }}" data-i18n="join">🎓 Join Now</a>
+    </nav>
+  </header>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer id="contact">
+    <div class="footer-inner">
+      <div><a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-star">✦</span><span><b>NOBLE STAR</b><small>CHINESE LANGUAGE ACADEMY</small></span></a><p>Learn Chinese. Open Your Future.</p></div>
+      <div><h3>Contact Us</h3><p>09 123 456 789</p><p>info@noblestar.edu.mm</p><p>Yangon, Myanmar</p></div>
+      <div><h3>Quick Links</h3><p><a href="{{ url_for('courses') }}">Courses & Fees</a></p><p><a href="{{ url_for('teachers') }}">Our Teachers</a></p><p><a href="{{ url_for('enroll') }}">Enroll Now</a></p><p><a href="{{ url_for('admin_login') }}">Admin Login</a></p></div>
+    </div>
+    <div class="copyright">© 2026 Noble Star Chinese Language Academy. All rights reserved.</div>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

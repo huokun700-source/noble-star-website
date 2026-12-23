@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Enroll Now | Noble Star{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">TAKE THE FIRST STEP</p><h1>Join Noble Star</h1><p>Complete the form and our team will contact you.</p></section>
+<section class="section form-section">
+  <form class="enroll-form" method="post">
+    <h2>Student Enrollment Form</h2>
+    <label>Full Name <input name="name" required placeholder="Enter your full name"></label>
+    <label>Phone Number <input name="phone" required placeholder="09xxxxxxxxx"></label>
+    <label>Email Address <input name="email" type="email" placeholder="example@email.com"></label>
+    <label>Choose HSK Level <select name="level" required><option value="">Select a level</option>{% for course in courses %}<option>{{ course.level }}</option>{% endfor %}</select></label>
+    <label>Message (optional) <textarea name="message" rows="4" placeholder="Tell us about your learning goals"></textarea></label>
+    <button class="btn" type="submit">Submit Enrollment →</button>
+    <p class="privacy-note">Your information will be used by Noble Star to respond to your enrollment request.</p>
+  </form>
+  <aside class="form-aside"><div class="big-chinese">你好！</div><h2>Your future speaks Chinese.</h2><p>Start with the right HSK level and grow step by step with supportive teachers.</p><ul><li>✓ Clear learning pathway</li><li>✓ Friendly teacher support</li><li>✓ Flexible class options</li></ul></aside>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Owner Dashboard | Noble Star{% endblock %}
+{% block content %}
+<section class="page-hero admin-hero"><p class="eyebrow">CONTROL CENTER</p><h1>Owner Dashboard</h1><p>Manage courses, schedules, teachers and student enrollment requests.</p><a class="btn small" href="{{ url_for('admin_logout') }}">Log Out</a></section>
+<section class="section admin-section">
+  <div class="admin-stats"><div><b>{{ courses|length }}</b><span>Courses</span></div><div><b>{{ teachers|length }}</b><span>Teachers</span></div><div><b>{{ enrollments|length }}</b><span>Enrollment Requests</span></div></div>
+  <h2>Manage Course Fees</h2>
+  <div class="admin-grid">{% for c in courses %}<form class="admin-card" method="post" action="{{ url_for('update_course', item_id=c.id) }}"><h3>{{ c.level }}</h3><label>Fee<input name="fee" value="{{ c.fee }}" required></label><label>Duration<input name="duration" value="{{ c.duration }}" required></label><label>Description<textarea name="description" rows="2">{{ c.description }}</textarea></label><button class="btn small">Save Course</button></form>{% endfor %}</div>
+  <h2>Manage Schedule</h2>
+  <div class="admin-grid">{% for s in schedules %}<form class="admin-card" method="post" action="{{ url_for('update_schedule', item_id=s.id) }}"><h3>{{ s.level }}</h3><label>Monday – Friday<input name="weekdays" value="{{ s.weekdays }}" required></label><label>Saturday – Sunday<input name="weekend" value="{{ s.weekend }}" required></label><button class="btn small">Save Schedule</button></form>{% endfor %}</div>
+  <h2>Teachers</h2>
+  <form class="admin-card add-teacher" method="post" action="{{ url_for('add_teacher') }}"><h3>Add a Teacher</h3><div class="admin-grid"><label>Name<input name="name" required></label><label>Role<input name="role" required></label><label>HSK Level<input name="level" required></label><label>Photo URL<input name="photo" placeholder="https://..."></label></div><label>Bio<textarea name="bio" required></textarea></label><button class="btn small">Add Teacher</button></form>
+  <div class="admin-grid">{% for t in teachers %}<div class="admin-card"><h3>{{ t.name }}</h3><p>{{ t.role }} · {{ t.level }}</p><form method="post" action="{{ url_for('delete_teacher', item_id=t.id) }}" onsubmit="return confirm('Delete this teacher?')"><button class="btn danger small">Delete</button></form></div>{% endfor %}</div>
+  <h2>Student Enrollment Requests</h2>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Email</th><th>Level</th><th>Message</th><th></th></tr></thead><tbody>{% for e in enrollments %}<tr><td>{{ e.created_at }}</td><td>{{ e.name }}</td><td>{{ e.phone }}</td><td>{{ e.email }}</td><td>{{ e.level }}</td><td>{{ e.message }}</td><td><form method="post" action="{{ url_for('delete_enrollment', item_id=e.id) }}" onsubmit="return confirm('Remove this request?')"><button class="btn danger tiny">Remove</button></form></td></tr>{% else %}<tr><td colspan="7">No enrollment requests yet.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | Noble Star{% endblock %}
+{% block content %}
+<section class="admin-login">
+  <form class="enroll-form" method="post"><p class="eyebrow">NOBLE STAR CONTROL CENTER</p><h1>Admin Login</h1>
+    <label>Username <input name="username" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button class="btn" type="submit">Login</button>
+    <p class="privacy-note">For academy administrators only.</p>
+  </form>
+</section>
+{% endblock %}
